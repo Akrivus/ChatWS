@@ -73,13 +73,15 @@ def pick(users, name)
     end
 end
 def dice(users, name)
+    roll = rand(1..6)
     users.each do |user, sockets|
-        sockets.send(erb(:message_dice_command, layout: nil, locals: { name: name, roll: rand(1..6) }))
+        sockets.send(erb(:message_dice_command, layout: nil, locals: { name: name, roll: roll }))
     end
 end
 def flip(users, name)
+    flip = rand(0..1)
     users.each do |user, sockets|
-        sockets.send(erb(:message_flip_command, layout: nil, locals: { name: name, flip: rand(0..1) }))
+        sockets.send(erb(:message_flip_command, layout: nil, locals: { name: name, flip: flip }))
     end
 end
 def ball(users, name)
